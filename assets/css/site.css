@@ -79,7 +79,7 @@ nav a.active::after { transform: scaleX(1); }
 .skill-group span, .tags span { padding: 6px 10px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: .7rem; }
 
 .experience { background: var(--ink); color: rgba(255,255,255,.7); }
-.journey-layout { display: grid; grid-template-columns: 1.5fr .8fr; gap: 100px; }
+.journey-layout { display: grid; grid-template-columns: 1.5fr minmax(300px, 1fr); gap: clamp(32px, 5vw, 72px); }
 .column-label { margin: 0 0 25px; color: #aab0b6; font-size: .7rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
 .timeline-item { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding: 35px 0; border-top: 1px solid rgba(255,255,255,.14); }
 .timeline-item > p, .education-copy > p { margin: 4px 0; color: rgba(255,255,255,.4); font-size: .72rem; }
@@ -87,7 +87,9 @@ nav a.active::after { transform: scaleX(1); }
 .timeline h3, .education-card h3 { margin: 0 0 7px; color: white; font-size: 1.18rem; }
 .timeline h4, .education-card h4 { margin: 0 0 15px; color: #aeb4ba; font-size: .85rem; font-weight: 600; }
 .timeline div > p { margin: 0; font-size: .85rem; line-height: 1.7; }
+.education-list { container-type: inline-size; }
 .education-card { position: relative; display: grid; grid-template-columns: 72px 1fr; gap: 22px; align-items: start; padding: 30px; margin-bottom: 14px; border: 1px solid rgba(255,255,255,.14); background: var(--ink-2); }
+.education-card h3 { text-wrap: balance; }
 .education-badge { width: 72px; height: 72px; padding: 7px; border: 1px solid rgba(255,255,255,.15); background: white; object-fit: contain; }
 .education-card span { display: inline-block; margin-top: 12px; padding: 4px 8px; border: 1px solid rgba(255,255,255,.2); color: #d3d7da; font-size: .72rem; }
 
@@ -229,6 +231,8 @@ footer .shell { display: flex; justify-content: space-between; }
 .dialog-subtitle { color: var(--muted); }
 .project-cover { width: 100%; height: 390px; margin: 28px 0; object-fit: cover; }
 .project-cover.project-cover-contain { height: auto; max-height: 75vh; object-fit: contain; }
+.project-cover.project-cover-focused { height: auto; aspect-ratio: 1.9; overflow: hidden; position: relative; }
+.project-cover-focused img { position: absolute; left: 50%; top: 50%; max-width: none; }
 .project-overview ul { padding-left: 20px; line-height: 1.8; }
 .project-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .project-links a { display: inline-flex; padding: 11px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; transition: background .2s, color .2s, border-color .2s; }
@@ -284,8 +288,6 @@ footer .shell { display: flex; justify-content: space-between; }
   .facts span { font-size: .57rem; }
   .skill-group { grid-template-columns: 1fr; gap: 10px; }
   .timeline-item { grid-template-columns: 1fr; }
-  .education-card { grid-template-columns: 58px 1fr; gap: 16px; padding: 22px; }
-  .education-badge { width: 58px; height: 58px; }
   .project-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
   .activity-rail { padding-bottom: 24px; }
   .activity-post { flex-basis: 86vw; border-radius: 14px; }
@@ -311,10 +313,21 @@ footer .shell { display: flex; justify-content: space-between; }
   .project-dialog { width: calc(100% - 16px); height: calc(100dvh - 16px); max-height: calc(100dvh - 16px); }
   .project-overview { padding: 50px 20px 36px; }
   .project-cover { height: 260px; }
+  .project-cover.project-cover-focused { aspect-ratio: 4 / 3; }
   .story-divider { padding: 16px 20px; }
   .story-text { padding: 70px 20px; }
   .story-gallery { grid-template-columns: 1fr; }
   .story-gallery img { height: 320px; }
+}
+
+@container (max-width: 400px) {
+  .education-card { grid-template-columns: auto 1fr; gap: 0 12px; padding: 22px; }
+  .education-badge { width: 80px; height: 44px; padding: 4px; }
+  .education-copy { display: contents; }
+  .education-copy > p { place-self: center end; }
+  .education-copy > :is(h3, h4, span) { grid-column: 1 / -1; justify-self: start; }
+  .education-card h3 { margin-top: 18px; }
+  .education-card span { margin-top: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

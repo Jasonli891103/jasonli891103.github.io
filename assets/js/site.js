@@ -292,12 +292,17 @@ function setupFeaturedVideo() {
 function openProject(number) {
   const project = data.projects.find(item => item.number === number);
   if (!project) return;
+  const focus = project.coverFocus;
   const dialog = $("#project-dialog");
   $("#dialog-content").innerHTML = `
     <div class="project-overview">
       <p class="eyebrow">${project.number} / ${project.category}</p>
       <h2>${project.title}</h2><p class="dialog-subtitle">${project.subtitle}</p>
-      <img class="project-cover${project.imageFit === "contain" ? " project-cover-contain" : ""}" src="${project.image}" alt="${project.title}">
+      ${focus ? `
+        <div class="project-cover project-cover-focused">
+          <img src="${project.image}" alt="${project.title}" style="height: ${focus.zoom * 100}%; translate: -${focus.x}% -${focus.y}%">
+        </div>
+      ` : `<img class="project-cover${project.imageFit === "contain" ? " project-cover-contain" : ""}" src="${project.image}" alt="${project.title}">`}
       <ul>${project.facts.map(fact => `<li>${fact}</li>`).join("")}</ul>
       <div class="tags">${project.tags.map(tag => `<span>${tag}</span>`).join("")}</div>
       ${project.links?.length ? `

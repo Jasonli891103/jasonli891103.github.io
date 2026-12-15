@@ -593,7 +593,7 @@ window.PORTFOLIO = {
       number: "04", category: "機器人", title: "農業田間機器人",
       subtitle: "田間機器人競賽、電腦視覺與機械手臂整合",
       image: "./data/image/project/P4.Agricultural Field Robot/agric5.jpg",
-      imageFit: "contain",
+      coverFocus: { x: 44, y: 38, zoom: 4.2 },
       tags: ["Jetson Nano", "OpenCV", "Arduino", "Computer Vision", "Manipulator"],
       facts: [
         "Designed the integrated control architecture for autonomous agricultural field challenges",
