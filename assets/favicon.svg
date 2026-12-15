@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Jason Li</title>
+  <path fill="#0d1117" d="M8 0h48l8 8v48l-8 8H8l-8-8V8z"/>
+  <g fill="#fff">
+    <path d="M12 12h20v28L20 52H8v-9h8l7-7V21H12z"/>
+    <path d="M38 12h9v31h12l-9 9H38z"/>
+  </g>
+</svg>

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jason Li－專注於機器人、嵌入式系統、控制與 AI 的電機工程師。">
+  <meta name="theme-color" content="#0d1117">
+  <title>Jason Li｜工程師與創造者</title>
+  <link rel="icon" href="./assets/favicon.ico" sizes="16x16 32x32">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" sizes="any">
+  <link rel="alternate" hreflang="en" href="./index.html">
+  <link rel="alternate" hreflang="zh-Hant" href="./index-ch.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/site.css">
+  <script src="./assets/js/content-ch.js" defer></script>
+  <script src="./assets/js/site.js" defer></script>
+</head>
+<body>
+  <!-- 繁中頁面文案：直接在此檔案修改畫面上的文字。 -->
+  <a class="skip-link" href="#main">跳至主要內容</a>
+
+  <header class="site-header" id="top">
+    <div class="shell nav-wrap">
+      <a class="brand" href="#top" aria-label="Jason Li 首頁">
+        <img src="./data/image/profile_square.jpg" alt="">
+        <span>JASON <b>LI</b></span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span><span></span><span class="sr-only">開啟選單</span>
+      </button>
+      <nav id="primary-nav" aria-label="主要導覽">
+        <a href="#about">關於我</a>
+        <a href="#experience">經歷</a>
+        <a href="#projects">專案</a>
+        <a href="#activities">活動</a>
+        <a href="#contact">聯絡方式</a>
+        <div class="language-switch" aria-label="語言選擇">
+          <a href="./index.html" lang="en">EN</a>
+          <span aria-hidden="true">/</span>
+          <a href="./index-ch.html" lang="zh-Hant" aria-current="page">中文</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true"></div>
+      <div class="hero-shade"></div>
+      <div class="shell hero-content">
+        <p class="eyebrow reveal" lang="en">Electrical Engineer · Robotics · AI</p>
+        <h1 id="hero-title" class="reveal" lang="en">I build systems that<br><em>move ideas forward.</em></h1>
+        <p class="hero-copy reveal">從電動載具、無人機到智慧機器人，專注於控制、嵌入式系統與 AI 的跨域整合。</p>
+        <div class="hero-actions reveal">
+          <a class="button button-primary" href="#projects">探索專案 <span>↘</span></a>
+          <a class="button button-ghost" href="mailto:Jason983203@gmail.com">一起聊聊</a>
+        </div>
+      </div>
+      <div class="hero-index" aria-hidden="true"><span>01</span><i></i><span lang="en">ENGINEER / BUILDER</span></div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="shell">
+        <div class="section-heading reveal">
+          <p class="eyebrow" lang="en">01 / About</p>
+          <h2>跨越硬體與<br>智慧系統的工程。</h2>
+        </div>
+        <div class="about-grid">
+          <figure class="portrait reveal">
+            <img src="./data/image/IMG_7745.JPG" alt="Jason 與電動機車專題合照">
+            <figcaption>台中，台灣 <span>2024.11</span></figcaption>
+          </figure>
+          <div class="about-copy reveal">
+            <p class="lead"><strong>李驊恩 Jason Li</strong>，一位熱衷於把複雜工程問題轉化為可運作系統的電機工程師。</p>
+            <p>我的專案以軟體與控制、電力與電子硬體、機構設計製作為三大核心。經驗涵蓋控制演算法、機器視覺、嵌入式開發、PCB 設計，以及機械結構的設計與製造。我喜歡把這些能力整合於複雜系統，從架構規劃、原型製作到測試驗證，親手讓想法成為可運作的成果。</p>
+            <div class="facts">
+              <div><strong id="partner-count">0</strong><span>合作夥伴</span></div>
+              <div><strong>9</strong><span>獎項與榮譽</span></div>
+              <div><strong>5+</strong><span>整合型專案</span></div>
+            </div>
+            <div class="skill-groups" id="skill-groups" lang="en"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience" id="experience">
+      <div class="shell">
+        <div class="section-heading light reveal">
+          <p class="eyebrow" lang="en">02 / Journey</p>
+          <h2>經歷與學歷。</h2>
+        </div>
+        <div class="journey-layout">
+          <div>
+            <p class="column-label">工作經歷</p>
+            <div class="timeline" id="experience-list"></div>
+          </div>
+          <div>
+            <p class="column-label">學歷</p>
+            <div class="education-list" id="education-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects">
+      <div class="shell">
+        <div class="section-heading split reveal">
+          <div>
+            <p class="eyebrow" lang="en">03 / Selected work</p>
+            <h2>為實作而生的<br>專案。</h2>
+          </div>
+          <p>跨越動力、控制、AI 與機器人系統。點選卡片可查看更多技術細節。</p>
+        </div>
+        <div class="project-grid" id="project-list"></div>
+      </div>
+    </section>
+
+    <section class="section activities" id="activities">
+      <div class="shell">
+        <div class="section-heading split reveal">
+          <div>
+            <p class="eyebrow" lang="en">04 / Activities</p>
+            <h2>企業參訪<br>與現場時刻。</h2>
+          </div>
+          <p>企業參訪、技術交流與現場體驗。不一定是完整專案，但能呈現我如何從產業現場學習。</p>
+        </div>
+        <div class="activity-rail" id="activity-list" aria-label="企業參訪活動列表"></div>
+        <div class="activity-rail activity-rail-secondary" id="activity-list-extra" aria-label="更多活動貼文列表"></div>
+        <div class="activity-video reveal">
+          <div>
+            <p class="eyebrow" lang="en">Featured sharing</p>
+            <h3>IOH 經驗分享</h3>
+            <p>受系主任邀請，於 IOH 分享升學與參與競賽的經歷。</p>
+            <a class="video-link" href="https://youtu.be/_5jtQcSDO88?si=-1CmlZo6H_wi5Eqr" target="_blank" rel="noopener">前往 YouTube ↗</a>
+          </div>
+          <button class="video-preview" type="button" data-youtube-id="_5jtQcSDO88" aria-label="在本頁播放 IOH 經驗分享">
+            <img src="https://img.youtube.com/vi/_5jtQcSDO88/maxresdefault.jpg" alt="IOH 經驗分享影片預覽" loading="lazy">
+            <span class="video-play" aria-hidden="true"></span>
+            <span class="video-caption">在此播放</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section honors" id="honors">
+      <div class="shell honors-grid">
+        <div class="section-heading reveal">
+          <p class="eyebrow" lang="en">05 / Recognition</p>
+          <h2>記錄一路走來的<br>重要里程碑。</h2>
+        </div>
+        <ol class="honor-list" id="honor-list"></ol>
+      </div>
+    </section>
+
+    <section class="showcase" id="showcase" aria-labelledby="showcase-title">
+      <div class="shell showcase-heading reveal">
+        <p class="eyebrow" lang="en">06 / Archive</p>
+        <h2 id="showcase-title" lang="en">Partners &amp; credentials.</h2>
+        <p>一路合作的團隊與企業，以及重要獎項、獎狀與證明紀錄。</p>
+      </div>
+
+      <div class="marquee-block reveal">
+        <div class="shell marquee-label">
+          <h3>產業合作夥伴</h3>
+          <span>合作 / 團隊</span>
+        </div>
+        <div class="marquee" data-marquee="partners" aria-label="合作廠商與團隊">
+          <div class="marquee-track" id="partner-track"></div>
+        </div>
+      </div>
+
+      <div class="marquee-block certificate-block reveal">
+        <div class="shell marquee-label">
+          <h3>獎項與證書</h3>
+          <span>榮譽 / 證明</span>
+        </div>
+        <div class="marquee marquee-reverse" data-marquee="certificates" aria-label="獎狀與證明">
+          <div class="marquee-track" id="certificate-track"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="shell contact-inner reveal">
+        <p class="eyebrow" lang="en">07 / Contact</p>
+        <h2>有一個遠大的想法嗎？</h2>
+        <a class="contact-email" href="mailto:Jason983203@gmail.com">Jason983203@gmail.com <span>↗</span></a>
+        <div class="contact-bottom">
+          <p>立足台灣，開放工程職涯機會與合作邀約。</p>
+          <div class="socials" aria-label="社群媒體">
+            <a href="https://www.linkedin.com/in/jason113" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5.4 7.8H2V22h3.4V7.8ZM3.7 2A2 2 0 1 0 3.7 6a2 2 0 0 0 0-4ZM22 13.8c0-4.3-2.3-6.3-5.4-6.3a4.7 4.7 0 0 0-4.3 2.4V7.8H9V22h3.4v-7c0-1.8.3-3.6 2.6-3.6s2.3 2.1 2.3 3.7V22H22v-8.2Z"/>
+              </svg>
+            </a>
+            <!-- <a href="https://github.com/Jasonli891103" target="_blank" rel="noreferrer" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 0 1.6 1 1.6 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.7-1.4-2.3-.3-4.7-1.1-4.7-5A3.9 3.9 0 0 1 6.8 8.5c-.1-.3-.5-1.3.1-2.8 0 0 .8-.3 2.8 1.1a9.5 9.5 0 0 1 5.1 0c2-1.4 2.8-1.1 2.8-1.1.6 1.5.2 2.5.1 2.8a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.8-4.7 5 .4.3.7 1 .7 2V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/>
+              </svg>
+            </a> -->
+            <a href="https://www.instagram.com/jason_11.3/" target="_blank" rel="noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7.2 2h9.6A5.2 5.2 0 0 1 22 7.2v9.6a5.2 5.2 0 0 1-5.2 5.2H7.2A5.2 5.2 0 0 1 2 16.8V7.2A5.2 5.2 0 0 1 7.2 2Zm-.2 2A3 3 0 0 0 4 7v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm10.3 1.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="shell"><span>© <span id="year"></span> Jason Li</span><span>為持續成長而設計。</span></div></footer>
+  <button class="to-top" type="button" aria-label="返回頂部">↑</button>
+
+  <dialog class="project-dialog" id="project-dialog">
+    <button class="dialog-close" type="button" aria-label="關閉">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>

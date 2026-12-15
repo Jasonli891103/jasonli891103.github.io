@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jason Li - Electrical engineer focused on robotics, embedded systems, control and AI.">
+  <meta name="theme-color" content="#0d1117">
+  <title>Jason Li | Engineer & Builder</title>
+  <link rel="icon" href="./assets/favicon.ico" sizes="16x16 32x32">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" sizes="any">
+  <link rel="alternate" hreflang="en" href="./index.html">
+  <link rel="alternate" hreflang="zh-Hant" href="./index-ch.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/site.css">
+  <script src="./assets/js/content.js" defer></script>
+  <script src="./assets/js/site.js" defer></script>
+</head>
+<body>
+  <!-- English page copy: edit the visible text in this file directly. -->
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="shell nav-wrap">
+      <a class="brand" href="#top" aria-label="Jason Li home" data-i18n-aria-label="brandHome">
+        <img src="./data/image/profile_square.jpg" alt="">
+        <span>JASON LI</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span><span></span><span class="sr-only" data-i18n="openMenu">Open menu</span>
+      </button>
+      <nav id="primary-nav" aria-label="Primary navigation" data-i18n-aria-label="primaryNav">
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#experience" data-i18n="navExperience">Experience</a>
+        <a href="#projects" data-i18n="navProjects">Projects</a>
+        <a href="#activities" data-i18n="navActivities">Activities</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+        <div class="language-switch" aria-label="Language selection">
+          <a href="./index.html" lang="en" aria-current="page">EN</a>
+          <span aria-hidden="true">/</span>
+          <a href="./index-ch.html" lang="zh-Hant">中文</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true"></div>
+      <div class="hero-shade"></div>
+      <div class="shell hero-content">
+        <p class="eyebrow reveal" data-i18n="heroEyebrow">Electrical Engineer · Robotics · AI</p>
+        <h1 id="hero-title" class="reveal" data-i18n-html="heroTitle">I build systems that<br><em>move ideas forward.</em></h1>
+        <p class="hero-copy reveal" data-i18n="heroCopy">From electric vehicles and UAVs to intelligent robots, I integrate control, embedded systems and AI.</p>
+        <div class="hero-actions reveal">
+          <a class="button button-primary" href="#projects" data-i18n-html="exploreProjects">Explore projects <span>↘</span></a>
+          <a class="button button-ghost" href="mailto:Jason983203@gmail.com" data-i18n="letsTalk">Let's talk</a>
+        </div>
+      </div>
+      <div class="hero-index" aria-hidden="true"><span>01</span><i></i><span data-i18n="heroIndex">ENGINEER / BUILDER</span></div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="shell">
+        <div class="section-heading reveal">
+          <p class="eyebrow" data-i18n="aboutEyebrow">01 / About</p>
+          <h2 data-i18n-html="aboutTitle">Engineering across<br>hardware and intelligence.</h2>
+        </div>
+        <div class="about-grid">
+          <figure class="portrait reveal">
+            <img src="./data/image/IMG_7745.JPG" alt="Jason 與電動機車專題合照">
+            <figcaption data-i18n-html="portraitCaption">Chunghua, Taiwan <span>2024.11</span></figcaption>
+          </figure>
+          <div class="about-copy reveal">
+            <p class="lead" data-i18n="aboutLead"><strong>Jason Li</strong>, an electrical engineer who enjoys turning complex engineering problems into working systems.</p>
+            <p data-i18n="aboutCopy">My work brings together three areas: software and control, power and electronics, and mechanical design and fabrication. My experience includes control algorithms, computer vision, embedded development, PCB design and mechanical structures. I enjoy designing and building complex systems, taking ideas from architecture and prototypes through integration, testing and validation.</p>
+            <div class="facts">
+              <div><strong id="partner-count">0</strong><span data-i18n="partnersLabel">Industry partners</span></div>
+              <div><strong>9</strong><span data-i18n="awardsLabel">Awards & honors</span></div>
+              <div><strong>5+</strong><span data-i18n="projectsLabel">Integrated projects</span></div>
+            </div>
+            <div class="skill-groups" id="skill-groups"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience" id="experience">
+      <div class="shell">
+        <div class="section-heading light reveal">
+          <p class="eyebrow" data-i18n="journeyEyebrow">02 / Journey</p>
+          <h2 data-i18n="journeyTitle">Experience & education.</h2>
+        </div>
+        <div class="journey-layout">
+          <div>
+            <p class="column-label" data-i18n="experienceLabel">Experience</p>
+            <div class="timeline" id="experience-list"></div>
+          </div>
+          <div>
+            <p class="column-label" data-i18n="educationLabel">Education</p>
+            <div class="education-list" id="education-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects">
+      <div class="shell">
+        <div class="section-heading split reveal">
+          <div>
+            <p class="eyebrow" data-i18n="projectsEyebrow">03 / Selected work</p>
+            <h2 data-i18n-html="projectsTitle">Projects built<br>to perform.</h2>
+          </div>
+          <p data-i18n="projectsCopy">Across mobility, control, AI and robotics systems. Select a card to explore the technical details.</p>
+        </div>
+        <div class="project-grid" id="project-list"></div>
+      </div>
+    </section>
+
+    <section class="section activities" id="activities">
+      <div class="shell">
+        <div class="section-heading split reveal">
+          <div>
+            <p class="eyebrow" data-i18n="activitiesEyebrow">04 / Activities</p>
+            <h2 data-i18n-html="activitiesTitle">Corporate visits<br>and field moments.</h2>
+          </div>
+          <p data-i18n="activitiesCopy">Company visits, technical exchanges and field experiences. They show how I learn from industry in practice.</p>
+        </div>
+        <div class="activity-rail" id="activity-list" aria-label="Company visit activities"></div>
+        <div class="activity-rail activity-rail-secondary" id="activity-list-extra" aria-label="More activity posts"></div>
+        <div class="activity-video reveal">
+          <div>
+            <p class="eyebrow" data-i18n="featuredSharing">Featured sharing</p>
+            <h3 data-i18n="sharingTitle">IOH Experience Sharing</h3>
+            <p data-i18n="sharingCopy">Invited by my department chair to share my education and competition experiences on IOH.</p>
+            <a class="video-link" href="https://youtu.be/_5jtQcSDO88?si=-1CmlZo6H_wi5Eqr" target="_blank" rel="noopener" data-i18n="openYoutube">Open on YouTube ↗</a>
+          </div>
+          <button class="video-preview" type="button" data-youtube-id="_5jtQcSDO88" aria-label="Play IOH experience sharing on this page">
+            <img src="https://img.youtube.com/vi/_5jtQcSDO88/maxresdefault.jpg" alt="IOH experience sharing video preview" loading="lazy">
+            <span class="video-play" aria-hidden="true"></span>
+            <span class="video-caption" data-i18n="playHere">Play here</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section honors" id="honors">
+      <div class="shell honors-grid">
+        <div class="section-heading reveal">
+          <p class="eyebrow" data-i18n="recognitionEyebrow">05 / Recognition</p>
+          <h2 data-i18n-html="recognitionTitle">Milestones that<br>mark the journey.</h2>
+        </div>
+        <ol class="honor-list" id="honor-list"></ol>
+      </div>
+    </section>
+
+    <section class="showcase" id="showcase" aria-labelledby="showcase-title">
+      <div class="shell showcase-heading reveal">
+        <p class="eyebrow" data-i18n="archiveEyebrow">06 / Archive</p>
+        <h2 id="showcase-title" data-i18n="archiveTitle">Partners & credentials.</h2>
+        <p data-i18n="archiveCopy">Teams and companies I have worked with, along with important awards, certificates and records.</p>
+      </div>
+
+      <div class="marquee-block reveal">
+        <div class="shell marquee-label">
+          <h3 data-i18n="industryPartners">Industry partners</h3>
+          <span data-i18n="collaborations">Collaborations / Teams</span>
+        </div>
+        <div class="marquee" data-marquee="partners" aria-label="Partner companies and teams">
+          <div class="marquee-track" id="partner-track"></div>
+        </div>
+      </div>
+
+      <div class="marquee-block certificate-block reveal">
+        <div class="shell marquee-label">
+          <h3 data-i18n="certificatesTitle">Awards & certificates</h3>
+          <span data-i18n="credentials">Recognition / Credentials</span>
+        </div>
+        <div class="marquee marquee-reverse" data-marquee="certificates" aria-label="Awards and certificates">
+          <div class="marquee-track" id="certificate-track"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="shell contact-inner reveal">
+        <p class="eyebrow" data-i18n="contactEyebrow">07 / Contact</p>
+        <h2 data-i18n="contactTitle">Have an ambitious idea?</h2>
+        <a class="contact-email" href="mailto:Jason983203@gmail.com">Jason983203@gmail.com <span>↗</span></a>
+        <div class="contact-bottom">
+          <p data-i18n="contactCopy">Based in Taiwan · Open to engineering opportunities and collaboration.</p>
+          <div class="socials" aria-label="Social media">
+            <a href="https://www.linkedin.com/in/jason113" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5.4 7.8H2V22h3.4V7.8ZM3.7 2A2 2 0 1 0 3.7 6a2 2 0 0 0 0-4ZM22 13.8c0-4.3-2.3-6.3-5.4-6.3a4.7 4.7 0 0 0-4.3 2.4V7.8H9V22h3.4v-7c0-1.8.3-3.6 2.6-3.6s2.3 2.1 2.3 3.7V22H22v-8.2Z"/>
+              </svg>
+            </a>
+            <!-- <a href="https://github.com/Jasonli891103" target="_blank" rel="noreferrer" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 0 1.6 1 1.6 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.7-1.4-2.3-.3-4.7-1.1-4.7-5A3.9 3.9 0 0 1 6.8 8.5c-.1-.3-.5-1.3.1-2.8 0 0 .8-.3 2.8 1.1a9.5 9.5 0 0 1 5.1 0c2-1.4 2.8-1.1 2.8-1.1.6 1.5.2 2.5.1 2.8a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.8-4.7 5 .4.3.7 1 .7 2V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/>
+              </svg>
+            </a> -->
+            <a href="https://www.instagram.com/jason_11.3/" target="_blank" rel="noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7.2 2h9.6A5.2 5.2 0 0 1 22 7.2v9.6a5.2 5.2 0 0 1-5.2 5.2H7.2A5.2 5.2 0 0 1 2 16.8V7.2A5.2 5.2 0 0 1 7.2 2Zm-.2 2A3 3 0 0 0 4 7v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm10.3 1.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="shell"><span>© <span id="year"></span> Jason Li</span><span data-i18n="footerCopy">Designed for continuous growth.</span></div></footer>
+  <button class="to-top" type="button" aria-label="Back to top" data-i18n-aria-label="backToTop">↑</button>
+
+  <dialog class="project-dialog" id="project-dialog">
+    <button class="dialog-close" type="button" aria-label="Close">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>
