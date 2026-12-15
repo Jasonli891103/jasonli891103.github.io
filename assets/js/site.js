@@ -407,7 +407,7 @@ function setupInteractions() {
     menuButton.setAttribute("aria-expanded", String(!open));
     nav.classList.toggle("open", !open);
   });
-  $$("nav a").forEach(link => link.addEventListener("click", () => {
+  $$(".brand, nav a").forEach(link => link.addEventListener("click", () => {
     menuButton.setAttribute("aria-expanded", "false");
     nav.classList.remove("open");
   }));
