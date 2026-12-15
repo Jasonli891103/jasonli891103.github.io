@@ -15,7 +15,7 @@
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: Manrope, "Noto Sans TC", sans-serif; }
 body:has(dialog[open]) { overflow: hidden; }
-img { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; height: auto; }
 button, a { font: inherit; }
 a { color: inherit; }
 button { color: inherit; }
@@ -47,7 +47,7 @@ nav a.active::after { transform: scaleX(1); }
 .language-switch a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 .hero { position: relative; min-height: 760px; height: 100svh; overflow: hidden; color: white; background: var(--ink); }
-.hero-media { position: absolute; inset: 0; background: url("../../data/image/hero-banner.jpeg") center 38%/cover no-repeat; filter: grayscale(1) contrast(1.08); transform: scale(1.02); }
+.hero-media { position: absolute; inset: 0; background: url("../images/hero.webp") center 38%/cover no-repeat; filter: grayscale(1) contrast(1.08); transform: scale(1.02); }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.62) 48%, rgba(0,0,0,.08) 78%), linear-gradient(0deg, rgba(0,0,0,.78), transparent 50%); }
 .hero-content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; padding-top: 70px; }
 .hero h1 { max-width: 1050px; margin: 0; color: white; font-size: clamp(3.4rem, 8vw, 7.2rem); line-height: .9; font-weight: 800; letter-spacing: -.06em; text-transform: uppercase; text-shadow: 0 2px 24px rgba(0,0,0,.4); }
@@ -232,7 +232,7 @@ footer .shell { display: flex; justify-content: space-between; }
 .project-cover { width: 100%; height: 390px; margin: 28px 0; object-fit: cover; }
 .project-cover.project-cover-contain { height: auto; max-height: 75vh; object-fit: contain; }
 .project-cover.project-cover-focused { height: auto; aspect-ratio: 1.9; overflow: hidden; position: relative; }
-.project-cover-focused img { position: absolute; left: 50%; top: 50%; max-width: none; }
+.project-cover-focused img { position: absolute; left: 50%; top: 50%; width: auto; max-width: none; }
 .project-overview ul { padding-left: 20px; line-height: 1.8; }
 .project-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .project-links a { display: inline-flex; padding: 11px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; transition: background .2s, color .2s, border-color .2s; }
@@ -276,6 +276,7 @@ footer .shell { display: flex; justify-content: space-between; }
 }
 
 @media (max-width: 600px) {
+  .hero-media { background-image: url("../images/hero-mobile.webp"); }
   .nav-wrap { height: 70px; }
   .hero h1 { font-size: clamp(3rem, 15vw, 4.7rem); }
   .hero-copy { font-size: .92rem; }

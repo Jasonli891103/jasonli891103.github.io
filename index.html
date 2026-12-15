@@ -6,6 +6,8 @@
   <meta name="description" content="Jason Li - Electrical engineer focused on robotics, embedded systems, control and AI.">
   <meta name="theme-color" content="#0d1117">
   <title>Jason Li | Engineer & Builder</title>
+  <link rel="preload" as="image" type="image/webp" href="./assets/images/hero-mobile.webp" media="(max-width: 600px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="./assets/images/hero.webp" media="not all and (max-width: 600px)" fetchpriority="high">
   <link rel="icon" href="./assets/favicon.ico" sizes="16x16 32x32">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" sizes="any">
   <link rel="alternate" hreflang="en" href="./index.html">
@@ -15,6 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/css/site.css">
   <script src="./assets/js/content.js" defer></script>
+  <script src="./assets/js/image-variants.js" defer></script>
   <script src="./assets/js/site.js" defer></script>
 </head>
 <body>
@@ -24,7 +27,7 @@
   <header class="site-header" id="top">
     <div class="shell nav-wrap">
       <a class="brand" href="#top" aria-label="Jason Li home" data-i18n-aria-label="brandHome">
-        <img src="./data/image/profile_square.jpg" alt="">
+        <img src="./assets/images/avatar.webp" width="38" height="38" alt="">
         <span>JASON LI</span>
       </a>
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav">
@@ -69,7 +72,10 @@
         </div>
         <div class="about-grid">
           <figure class="portrait reveal">
-            <img src="./data/image/IMG_7745.JPG" alt="Jason 與電動機車專題合照">
+            <img src="./assets/images/portrait-480.webp"
+              srcset="./assets/images/portrait-480.webp 480w, ./assets/images/portrait-960.webp 960w"
+              sizes="(max-width: 850px) min(100vw - 32px, 680px), min(38vw - 20px, 450px)"
+              width="960" height="1706" loading="lazy" decoding="async" alt="Jason 與電動機車專題合照">
             <figcaption data-i18n-html="portraitCaption">Chunghua, Taiwan <span>2024.11</span></figcaption>
           </figure>
           <div class="about-copy reveal">

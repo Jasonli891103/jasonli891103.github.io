@@ -3,6 +3,26 @@ const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 // Each language page loads its own content file before this renderer.
 
+// Keep the editable content tied to the originals. New photos also work before
+// their WebP variants have been generated.
+function imageAttributes(source, sizes, revision) {
+  const variants = window.IMAGE_VARIANTS?.[source];
+  const suffix = revision ? `?v=${encodeURIComponent(revision)}` : "";
+  if (!variants) return `src="${source}${suffix}"`;
+
+  const first = variants[0];
+  const attrs = `src="${first.src}${suffix}" width="${first.width}" height="${first.height}" decoding="async"`;
+  if (variants.length === 1) return attrs;
+  const srcset = variants.map(image => `${encodeURI(image.src)}${suffix} ${image.width}w`).join(", ");
+  return `${attrs} srcset="${srcset}" sizes="${sizes}"`;
+}
+
+function videoPoster(source) {
+  const variants = window.IMAGE_VARIANTS?.[source];
+  if (!variants) return source;
+  return (variants.find(image => image.width >= 960) || variants.at(-1)).src;
+}
+
 function renderActivityPosts(activities) {
   return activities.map((activity, index) => {
     const images = activity.images || [activity.image];
@@ -22,7 +42,7 @@ function renderActivityPosts(activities) {
         <div class="activity-carousel${activity.imageFit === "contain" ? " activity-carousel-contain" : ""}" data-slide="0" aria-label="${title}">
           <div class="activity-slides">
             ${images.map((image, imageIndex) => `
-              <img src="${image}" alt="${title} ${data.ui.photo} ${imageIndex + 1}" loading="lazy">
+              <img ${imageAttributes(image, "(max-width: 600px) 86vw, (max-width: 850px) 430px, 460px")} alt="${title} ${data.ui.photo} ${imageIndex + 1}" loading="lazy">
             `).join("")}
           </div>
           ${images.length > 1 ? `
@@ -56,13 +76,13 @@ function renderContent() {
   $("#experience-list").innerHTML = data.experience.map(item => `
     <article class="timeline-item reveal">
       <p>${item.period}</p>
-      <div><img src="${item.logo}" alt=""><h3>${item.role}</h3><h4>${item.company}</h4><p>${item.detail}</p></div>
+      <div><img ${imageAttributes(item.logo, "72px")} alt="" loading="lazy"><h3>${item.role}</h3><h4>${item.company}</h4><p>${item.detail}</p></div>
     </article>
   `).join("");
 
   $("#education-list").innerHTML = data.education.map(item => `
     <article class="education-card reveal">
-      ${item.badge ? `<img class="education-badge" src="${item.badge}" alt="${item.school} badge">` : ""}
+      ${item.badge ? `<img class="education-badge" ${imageAttributes(item.badge, "72px")} alt="${item.school} badge" loading="lazy">` : ""}
       <div class="education-copy">
         <p>${item.period}</p>
         <h3>${item.degree}</h3>
@@ -93,7 +113,7 @@ function renderContent() {
 function renderMarquees() {
   const partnerTemplate = data.partners.map(partner => `
     <article class="partner-item" style="--partner-logo-scale: ${partner.logoScale || 1}">
-      <div class="partner-logo"><img src="${partner.image}" alt="${partner.name}" loading="lazy"></div>
+      <div class="partner-logo"><img ${imageAttributes(partner.image, "(max-width: 600px) 174px, 224px")} alt="${partner.name}" loading="lazy"></div>
       <p>${partner.name}</p>
     </article>
   `).join("");
@@ -101,7 +121,7 @@ function renderMarquees() {
   const certificateTemplate = (duplicate = false) => data.certificates.map(certificate => `
     <article class="certificate-item ${certificate.display === "document" ? "certificate-document" : ""}">
       <a class="certificate-image" href="${certificate.image}" target="_blank" rel="noopener"${duplicate ? ' tabindex="-1"' : ""}>
-        <img src="${certificate.image}${certificate.revision ? `?v=${encodeURIComponent(certificate.revision)}` : ""}" alt="${certificate.title}" loading="lazy">
+        <img ${imageAttributes(certificate.image, "(max-width: 600px) 290px, 360px", certificate.revision)} alt="${certificate.title}" loading="lazy">
       </a>
       <div><h4>${certificate.title}</h4><p>${certificate.subtitle}</p></div>
     </article>
@@ -127,7 +147,7 @@ function renderProjects(filter = "All") {
   const projects = filter === "All" ? data.projects : data.projects.filter(project => project.category === filter);
   $("#project-list").innerHTML = projects.map(project => `
     <button class="project-card reveal" type="button" data-project="${project.number}" aria-label="${data.ui.viewProject} ${project.title} ${data.ui.details}">
-      <div class="project-photo"><span class="project-number">${project.number}</span><img src="${project.image}" alt="" loading="lazy"></div>
+      <div class="project-photo"><span class="project-number">${project.number}</span><img ${imageAttributes(project.image, "(max-width: 600px) calc(100vw - 32px), (max-width: 850px) 328px, min(50vw - 36px, 578px)")} alt="" loading="lazy"></div>
       <div class="project-meta"><p>${project.category}</p><span>${data.ui.viewDetails}</span></div>
       <h3>${project.title}</h3><p class="project-subtitle">${project.subtitle}</p>
       <div class="tags">${project.tags.map(tag => `<span>${tag}</span>`).join("")}</div>
@@ -293,6 +313,9 @@ function openProject(number) {
   const project = data.projects.find(item => item.number === number);
   if (!project) return;
   const focus = project.coverFocus;
+  const cover = imageAttributes(project.image, focus
+    ? "(max-width: 600px) 160vw, min(125vw, 1024px)"
+    : "(max-width: 600px) calc(100vw - 56px), min(100vw - 132px, 820px)");
   const dialog = $("#project-dialog");
   $("#dialog-content").innerHTML = `
     <div class="project-overview">
@@ -300,9 +323,9 @@ function openProject(number) {
       <h2>${project.title}</h2><p class="dialog-subtitle">${project.subtitle}</p>
       ${focus ? `
         <div class="project-cover project-cover-focused">
-          <img src="${project.image}" alt="${project.title}" style="height: ${focus.zoom * 100}%; translate: -${focus.x}% -${focus.y}%">
+          <img ${cover} alt="${project.title}" style="height: ${focus.zoom * 100}%; translate: -${focus.x}% -${focus.y}%">
         </div>
-      ` : `<img class="project-cover${project.imageFit === "contain" ? " project-cover-contain" : ""}" src="${project.image}" alt="${project.title}">`}
+      ` : `<img class="project-cover${project.imageFit === "contain" ? " project-cover-contain" : ""}" ${cover} alt="${project.title}">`}
       <ul>${project.facts.map(fact => `<li>${fact}</li>`).join("")}</ul>
       <div class="tags">${project.tags.map(tag => `<span>${tag}</span>`).join("")}</div>
       ${project.links?.length ? `
@@ -339,7 +362,7 @@ function renderStoryBlock(block) {
   if (block.type === "image") {
     return `
       <figure class="story-media story-image">
-        <img src="${block.src}" alt="${block.alt || ""}" loading="lazy">
+        <img ${imageAttributes(block.src, "(max-width: 600px) calc(100vw - 16px), min(100vw - 32px, 920px)")} alt="${block.alt || ""}" loading="lazy">
         ${block.caption ? `<figcaption>${block.caption}</figcaption>` : ""}
       </figure>
     `;
@@ -348,7 +371,7 @@ function renderStoryBlock(block) {
   if (block.type === "gallery") {
     return `
       <div class="story-gallery">
-        ${block.items.map(item => `<img src="${item.src}" alt="${item.alt || ""}" loading="lazy">`).join("")}
+        ${block.items.map(item => `<img ${imageAttributes(item.src, "(max-width: 600px) calc(100vw - 16px), min(50vw - 17px, 459px)")} alt="${item.alt || ""}" loading="lazy">`).join("")}
       </div>
     `;
   }
@@ -357,7 +380,7 @@ function renderStoryBlock(block) {
     const isMov = block.src.toLowerCase().endsWith(".mov");
     return `
       <figure class="story-media story-video">
-        <video controls playsinline preload="metadata" ${block.poster ? `poster="${block.poster}"` : ""}>
+        <video controls playsinline preload="metadata" ${block.poster ? `poster="${videoPoster(block.poster)}"` : ""}>
           ${isMov ? `
             <source src="${block.src}" type="video/mp4">
             <source src="${block.src}" type="video/quicktime">
