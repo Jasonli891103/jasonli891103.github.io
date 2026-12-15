@@ -297,7 +297,11 @@ function setupFeaturedVideo() {
     if (!videoId) return;
 
     const iframe = document.createElement("iframe");
-    iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`;
+    const embed = new URL(`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`);
+    const link = $(".video-link", preview.closest(".activity-video"));
+    const start = link && new URL(link.href).searchParams.get("t");
+    if (start) embed.searchParams.set("start", start);
+    iframe.src = embed.href;
     iframe.title = "YouTube video player";
     iframe.loading = "lazy";
     iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
