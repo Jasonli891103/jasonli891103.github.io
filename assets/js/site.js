@@ -68,6 +68,11 @@ function renderActivityPosts(activities) {
 
 function renderContent() {
   $("#partner-count").textContent = `${data.partners.length}+`;
+  $(".about-partners").innerHTML = data.partners.map(partner => `
+    <li title="${partner.name}" style="--partner-logo-scale: ${partner.logoScale || 1}">
+      <img ${imageAttributes(partner.image, "96px")} alt="${partner.name}" loading="lazy">
+    </li>
+  `).join("");
 
   $("#skill-groups").innerHTML = Object.entries(data.skills).map(([title, skills]) => `
     <div class="skill-group"><h3>${title}</h3><div>${skills.map(skill => `<span>${skill}</span>`).join("")}</div></div>
@@ -141,6 +146,61 @@ function renderMarquees() {
     <div class="marquee-group">${certificateItems}</div>
     <div class="marquee-group" aria-hidden="true">${duplicateCertificateItems}</div>
   `;
+}
+
+function setupMarquee(rail) {
+  const track = $(".marquee-track", rail);
+  let drag;
+  let dragged = false;
+
+  function moveBy(pixels) {
+    const animation = track.getAnimations().find(a => a.animationName === "marquee-scroll");
+    if (!animation) {
+      // Reduced motion uses native horizontal scrolling.
+      const before = rail.scrollLeft;
+      rail.scrollLeft += pixels;
+      return rail.scrollLeft !== before;
+    }
+    // Scrub the existing animation so it resumes from the selected position.
+    const { duration, direction } = animation.effect.getTiming();
+    const distance = track.firstElementChild.offsetWidth;
+    if (!distance) return false;
+    const delta = pixels / distance * duration * (direction === "reverse" ? -1 : 1);
+    animation.currentTime = ((animation.currentTime + delta) % duration + duration) % duration;
+    return true;
+  }
+
+  rail.addEventListener("wheel", event => {
+    if (event.ctrlKey || event.metaKey || !event.cancelable) return;
+    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? rail.clientWidth : 1;
+    if (delta && moveBy(delta * unit)) event.preventDefault();
+  }, { passive: false });
+
+  rail.addEventListener("dragstart", event => event.preventDefault());
+  rail.addEventListener("pointerdown", event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    dragged = false;
+    drag = { id: event.pointerId, x: event.clientX };
+    event.target.setPointerCapture(event.pointerId);
+  });
+  rail.addEventListener("pointermove", event => {
+    if (drag?.id !== event.pointerId) return;
+    const delta = drag.x - event.clientX;
+    if (!dragged && Math.abs(delta) < 5) return;
+    dragged = true;
+    rail.classList.add("dragging");
+    moveBy(delta);
+    drag.x = event.clientX;
+  });
+  rail.addEventListener("lostpointercapture", event => {
+    if (drag?.id !== event.pointerId) return;
+    drag = null;
+    rail.classList.remove("dragging");
+  });
+  rail.addEventListener("click", event => {
+    if (dragged && event.detail) event.preventDefault();
+  });
 }
 
 function renderProjects(filter = "All") {
@@ -427,6 +487,7 @@ function setupInteractions() {
     $("#dialog-content").scrollTop = 0;
   });
   setupActivityDrag();
+  $$(".marquee").forEach(setupMarquee);
   setupFeaturedVideo();
 
   const topButton = $(".to-top");
