@@ -64,9 +64,13 @@ nav a.active::after { transform: scaleX(1); }
 .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(50px, 9vw, 130px); align-items: start; }
 .section.about { padding-bottom: 24px; }
 .about-partners { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 14px; list-style: none; margin: 24px 0 0; padding: 0; }
-.about-partners li { flex: 0 0 10%; overflow: hidden; }
+.about-partners li { flex: 0 0 calc(100% / 11); overflow: hidden; }
 .about-partners img { width: 100%; height: 34px; padding-inline: 10%; object-fit: contain; transform: scale(var(--partner-logo-scale)); filter: grayscale(1); transition: filter .25s; }
 .about-partners img:hover { filter: none; }
+/* Let white logo backgrounds blend into the light About and carousel surfaces. */
+:is(.about-partners, .partner-logo) img:is([src*="/T-global-"], [src*="/phoenix-"], [src*="/Micrometal-"]) {
+  mix-blend-mode: multiply;
+}
 .portrait { margin: 0; }
 .portrait img { width: 100%; max-height: 680px; object-fit: cover; object-position: center 30%; filter: saturate(.75); }
 .portrait figcaption { display: flex; justify-content: space-between; padding-top: 13px; border-top: 1px solid var(--ink); font-size: .68rem; letter-spacing: .13em; text-transform: uppercase; }
@@ -263,7 +267,7 @@ footer .shell { display: flex; justify-content: space-between; }
 .reveal.visible { opacity: 1; transform: none; }
 
 @media (max-width: 850px) {
-  .about-partners li { flex-basis: 20%; }
+  .about-partners li { flex-basis: calc(100% / 7); }
   :root { --shell: min(100% - 32px, 680px); }
   .section { padding: 90px 0; }
   .menu-button { display: grid; gap: 5px; }
@@ -286,7 +290,7 @@ footer .shell { display: flex; justify-content: space-between; }
 }
 
 @media (max-width: 600px) {
-  .about-partners li { flex-basis: 25%; }
+  .about-partners li { flex-basis: calc(100% / 3); }
   .about-partners img { height: 28px; }
   .hero-media { background-image: url("../images/hero-mobile.webp"); }
   .nav-wrap { height: 70px; }

@@ -1315,7 +1315,9 @@ window.PORTFOLIO = {
     { name: "ADLINK Technology", image: "./data/company/adlink.png" },
     { name: "NCHU Racing ZR", image: "./data/company/nchuracingzr.png" },
     { name: "WINNERS Robotics", image: "./data/company/WINNERS.png" },
-    { name: "CAMTI Technology", image: "./data/company/CAMTI.png" }
+    { name: "CAMTI Technology", image: "./data/company/CAMTI.png" },
+    { name: "T-Global 高柏科技", image: "./data/company/T-global.png" },
+    { name: "Phoenix", image: "./data/company/phoenix.jpg" }
   ],
   certificates: [
     {

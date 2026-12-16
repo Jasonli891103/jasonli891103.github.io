@@ -174,5 +174,7 @@ window.IMAGE_VARIANTS = {
   "./data/company/nchuracingzr.png": [{"src":"./assets/images/company/nchuracingzr-144.webp","width":144,"height":43},{"src":"./assets/images/company/nchuracingzr-436.webp","width":436,"height":130}],
   "./data/company/WINNERS.png": [{"src":"./assets/images/company/WINNERS-144.webp","width":144,"height":47},{"src":"./assets/images/company/WINNERS-402.webp","width":402,"height":130}],
   "./data/company/CAMTI.png": [{"src":"./assets/images/company/CAMTI-144.webp","width":144,"height":54},{"src":"./assets/images/company/CAMTI-342.webp","width":342,"height":129}],
+  "./data/company/T-global.png": [{"src":"./assets/images/company/T-global-390.webp","width":390,"height":130}],
+  "./data/company/phoenix.jpg": [{"src":"./assets/images/company/phoenix-130.webp","width":130,"height":130}],
   "./data/school_badge/nchu.png": [{"src":"./assets/images/school_badge/nchu-144.webp","width":144,"height":53}]
 };
